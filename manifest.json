@@ -1,0 +1,16 @@
+{
+    "name": "Cuervos Defenders - Ranking",
+    "short_name": "Cuervos Defenders",
+    "description": "Tabla de clasificación oficial del videojuego Tower Defense Cuervos Defenders.",
+    "start_url": "./index.html",
+    "display": "standalone",
+    "background_color": "#fffafb",
+    "theme_color": "#881337",
+    "orientation": "portrait-primary",
+    "icons": [{
+        "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23881337'/%3E%3Cstop offset='100%25' stop-color='%23059669'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' rx='42' fill='url(%23g)'/%3E%3Cpath d='M96 34l44 18v44c0 32-18 54-44 64-26-10-44-32-44-64V52l44-18z' fill='%23ffffff'/%3E%3C/svg%3E",
+        "sizes": "192x192",
+        "type": "image/svg+xml",
+        "purpose": "any maskable"
+    }]
+}

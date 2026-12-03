@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#7a122c" />
+    <title>Cuervos Defenders · Ranking</title>
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+    <div class="app-shell">
+        <header class="top-banner">
+            <div class="top-banner-bar">
+                <div class="corner-brand">
+                    <img src="./assets/cuervos-team.png" alt="Cuervos Team" class="corner-emblem" />
+                    <span id="statusBadge" class="status-badge">Conectando...</span>
+                </div>
+                <button id="installBtn" class="install-btn" type="button" hidden>Instalar App</button>
+            </div>
+
+            <div class="title-panel-wrap">
+                <div class="title-panel">
+                    <img src="./assets/logo-cuervos.png" alt="Cuervos Defenders" class="brand-logo" />
+                    <p class="subtitle">Ranking Oficial · Defiende el campus</p>
+                </div>
+            </div>
+
+            <nav class="pwa-nav" aria-label="Navegación principal">
+                <a href="./index.html" class="nav-tab is-active" aria-current="page">▸ Ranking</a>
+                <a href="./personajes.html" class="nav-tab">▸ Personajes</a>
+                <a href="./nosotros.html" class="nav-tab">▸ Nosotros</a>
+            </nav>
+        </header>
+
+        <main class="container">
+            <section class="pixel-panel panel-wine" aria-label="Podio de mejores puntajes">
+                <div class="panel-header">
+                    <h2 class="section-title">Top 3</h2>
+                    <span class="panel-tag">PODIO</span>
+                </div>
+                <div id="podium" class="podium-grid"></div>
+            </section>
+
+            <section class="pixel-panel panel-emerald" aria-label="Ranking general">
+                <div class="board-header">
+                    <div>
+                        <h2 class="section-title">Clasificación General</h2>
+                    </div>
+                    <input id="searchInput" class="search-input" type="search" placeholder="Buscar jugador..." aria-label="Buscar jugador" />
+                </div>
+
+                <div class="table-wrap">
+                    <table class="ranking-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Jugador</th>
+                                <th class="align-right">Puntaje</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rankingBody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <footer class="bottom-strip">
+            <span>CUERVOS DEFENDERS · RANKING</span>
+        </footer>
+    </div>
+
+    <script type="module" src="./js/ranking.js"></script>
+</body>
+
+</html>
