@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#7a122c" />
     <title>Cuervos Defenders · Ranking</title>
+    <link rel="icon" type="image/png" href="./assets/logo-cuervos.png" />
     <link rel="manifest" href="./manifest.json" />
     <link rel="stylesheet" href="./styles.css" />
 </head>
@@ -29,13 +30,23 @@
             </div>
 
             <nav class="pwa-nav" aria-label="Navegación principal">
-                <a href="./index.html" class="nav-tab is-active" aria-current="page">▸ Ranking</a>
-                <a href="./personajes.html" class="nav-tab">▸ Personajes</a>
-                <a href="./nosotros.html" class="nav-tab">▸ Nosotros</a>
+                <button type="button" class="nav-tab is-active" data-target="rankingView" aria-pressed="true">
+                    ▸ Ranking
+                </button>
+                <button type="button" class="nav-tab" data-target="infoView" aria-pressed="false">
+                    ▸ Info
+                </button>
+                <button type="button" class="nav-tab" data-target="nosotrosView" aria-pressed="false">
+                    ▸ Nosotros
+                </button>
+                <button type="button" class="nav-tab" data-target="authView" aria-pressed="false">
+                    ▸ Cuenta
+                </button>
             </nav>
         </header>
 
-        <main class="container">
+        <!-- VISTA 1: RANKING (FIRESTORE) -->
+        <main id="rankingView" class="container" data-view>
             <section class="pixel-panel panel-wine" aria-label="Podio de mejores puntajes">
                 <div class="panel-header">
                     <h2 class="section-title">Top 3</h2>
@@ -47,7 +58,7 @@
             <section class="pixel-panel panel-emerald" aria-label="Ranking general">
                 <div class="board-header">
                     <div>
-                        <h2 class="section-title">Clasificación General</h2>
+                        <h2 class="section-title">Clasificacion General</h2>
                     </div>
                     <input id="searchInput" class="search-input" type="search" placeholder="Buscar jugador..." aria-label="Buscar jugador" />
                 </div>
@@ -66,6 +77,242 @@
                 </div>
             </section>
         </main>
+
+        <!-- VISTA 2: INFO DEL JUEGO -->
+        <section id="infoView" class="container" data-view hidden aria-label="Información del juego">
+            <div class="pixel-panel panel-wine info-hero">
+                <div class="panel-header">
+                    <h2 class="section-title">Cuervos Team</h2>
+                    <span class="panel-tag">GUIA</span>
+                </div>
+
+                <div class="info-hero-body">
+                    <img src="./assets/cuervos-team.png" alt="Escudo Cuervos Team" class="info-emblem" />
+                    <div class="info-hero-copy">
+                        <p class="info-kicker">¡BIENVENIDO AL CAMPUS!</p>
+                        <p class="info-lead">
+                            ¡Defiende el campus universitario frente a las oleadas de invasores y supera los mejores puntajes del ranking!
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN DE ESTUDIANTES (DEFENSORES) -->
+            <section class="pixel-panel panel-emerald" aria-label="Estudiantes defensores">
+                <div class="panel-header">
+                    <h2 class="section-title">Estudiantes</h2>
+                    <span class="panel-tag">DEFENSORES</span>
+                </div>
+
+                <div class="roster-grid">
+                    <article class="roster-card is-student">
+                        <div class="sprite-frame">
+                            <img src="./assets/enfermera.jpeg" alt="Estudiante de Enfermería" class="roster-sprite" />
+                        </div>
+                        <h3 class="roster-name">Enfermera</h3>
+                        <span class="roster-role">Soporte · Enfermería</span>
+                    </article>
+
+                    <article class="roster-card is-student">
+                        <div class="sprite-frame">
+                            <img src="./assets/meca.jpg" alt="Estudiante de Mecatrónica" class="roster-sprite" />
+                        </div>
+                        <h3 class="roster-name">Meca</h3>
+                        <span class="roster-role">Torreta · Mecatrónica</span>
+                    </article>
+
+                    <article class="roster-card is-student">
+                        <div class="sprite-frame">
+                            <img src="./assets/gastro.jpeg" alt="Estudiante de Gastronomía" class="roster-sprite" />
+                        </div>
+                        <h3 class="roster-name">Gastro</h3>
+                        <span class="roster-role">Ataque · Gastronomía</span>
+                    </article>
+
+                    <article class="roster-card is-student">
+                        <div class="sprite-frame">
+                            <img src="./assets/tics.jpeg" alt="Estudiante de TICs" class="roster-sprite" />
+                        </div>
+                        <h3 class="roster-name">TICs</h3>
+                        <span class="roster-role">Control · Tecnología</span>
+                    </article>
+                </div>
+            </section>
+
+            <!-- SECCIÓN DE INVASORES -->
+            <section class="pixel-panel panel-wine" aria-label="Invasores enemigos">
+                <div class="panel-header">
+                    <h2 class="section-title">Invasores</h2>
+                    <span class="panel-tag tag-wine">ENEMIGOS</span>
+                </div>
+
+                <div class="roster-grid">
+                    <article class="roster-card is-invader">
+                        <div class="sprite-frame">
+                            <img src="./assets/poli.jpeg" alt="Invasor Poli" class="roster-sprite" />
+                        </div>
+                        <h3 class="roster-name">Poli</h3>
+                        <span class="roster-role">Choque · Asalto</span>
+                    </article>
+
+                    <article class="roster-card is-invader">
+                        <div class="sprite-frame">
+                            <img src="./assets/sheinbaun.jpg" alt="Invasor Sheinbaun" class="roster-sprite" />
+                        </div>
+                        <h3 class="roster-name">Sheinbaun</h3>
+                        <span class="roster-role">Jefe · Oleada</span>
+                    </article>
+
+                    <article class="roster-card is-invader">
+                        <div class="sprite-frame">
+                            <img src="./assets/politico.jpg" alt="Invasor Político" class="roster-sprite" />
+                        </div>
+                        <h3 class="roster-name">Político</h3>
+                        <span class="roster-role">Corrupción · Jefe</span>
+                    </article>
+
+                    <article class="roster-card is-invader">
+                        <div class="sprite-frame">
+                            <img src="./assets/pru.jpg" alt="Invasor PRU" class="roster-sprite" />
+                        </div>
+                        <h3 class="roster-name">PRU</h3>
+                        <span class="roster-role">Invasor · Élite</span>
+                    </article>
+                </div>
+            </section>
+
+            <div class="info-cards-grid">
+                <article class="pixel-panel panel-emerald info-card">
+                    <h3 class="info-card-title">Objetivo de la Defensa</h3>
+                    <p class="info-card-text">
+                        Protege el campus universitario evitando que los invasores alcancen la base. Organiza tus defensas entre oleadas para resistir enemigos cada vez más exigentes.
+                    </p>
+                </article>
+
+                <article class="pixel-panel panel-wine info-card">
+                    <h3 class="info-card-title">Estrategia y Torres</h3>
+                    <p class="info-card-text">
+                        Combina estudiantes de distintas carreras para cubrir rutas clave, controlar grupos y optimizar tus recursos durante cada partida.
+                    </p>
+                </article>
+
+                <article class="pixel-panel panel-emerald info-card">
+                    <h3 class="info-card-title">Puntaje y Clasificación</h3>
+                    <p class="info-card-text">
+                        Cada oleada superada y enemigo derrotado suma puntos. Cuando superas tu marca máxima, tu puntaje se refleja en el ranking en vivo.
+                    </p>
+                </article>
+            </div>
+
+            <div class="info-actions">
+                <button type="button" class="install-btn info-back-btn" data-target="rankingView">
+                    ← Ver Ranking en Vivo
+                </button>
+            </div>
+        </section>
+
+        <!-- VISTA 3: NOSOTROS -->
+        <section id="nosotrosView" class="container" data-view hidden aria-label="Acerca de nosotros">
+            <section class="pixel-panel panel-emerald">
+                <div class="panel-header">
+                    <h2 class="section-title">Nosotros</h2>
+                    <span class="panel-tag">EQUIPO</span>
+                </div>
+
+                <p class="info-lead" style="margin-bottom: 1rem;">
+                    Proyecto universitario Cuervos Defenders desarrollado en equipo para combinar estrategia de defensa de torres y clasificación en tiempo real.
+                </p>
+
+                <div class="roster-grid">
+                    <article class="roster-card is-student">
+                        <div class="sprite-frame">
+                            <img src="./assets/zaid.jpeg" alt="Zaid" class="roster-sprite" />
+                        </div>
+                        <h3 class="roster-name">Zaid</h3>
+                        <span class="roster-role">Desarrollo · Cuervos</span>
+                    </article>
+
+                    <article class="roster-card is-student">
+                        <div class="sprite-frame">
+                            <img src="./assets/joshua.jpg" alt="Joshua" class="roster-sprite" />
+                        </div>
+                        <h3 class="roster-name">Joshua</h3>
+                        <span class="roster-role">Desarrollo · Cuervos</span>
+                    </article>
+
+                    <article class="roster-card is-student">
+                        <div class="sprite-frame">
+                            <img src="./assets/luis.jpg" alt="Luis" class="roster-sprite" />
+                        </div>
+                        <h3 class="roster-name">Luis</h3>
+                        <span class="roster-role">Desarrollo · Cuervos</span>
+                    </article>
+
+                    <article class="roster-card is-student">
+                        <div class="sprite-frame">
+                            <img src="./assets/julio.jpg" alt="Julio" class="roster-sprite" />
+                        </div>
+                        <h3 class="roster-name">Julio</h3>
+                        <span class="roster-role">Desarrollo · Cuervos</span>
+                    </article>
+                </div>
+            </section>
+
+            <div class="info-actions">
+                <button type="button" class="install-btn info-back-btn" data-target="rankingView">
+                    ← Ver Ranking en Vivo
+                </button>
+            </div>
+        </section>
+
+        <!-- VISTA 4: LOGIN / REGISTER + COLA OFFLINE -->
+        <section id="authView" class="container" data-view hidden aria-label="Acceso y registro">
+            <div class="pixel-panel panel-wine auth-panel">
+                <div class="panel-header">
+                    <h2 id="authTitle" class="section-title">Iniciar Sesion</h2>
+                    <span class="panel-tag">CUENTA</span>
+                </div>
+
+                <div class="auth-switcher" role="tablist" aria-label="Modo de acceso">
+                    <button type="button" id="tabLogin" class="nav-tab is-active" data-auth-mode="login" aria-selected="true">
+                        Login
+                    </button>
+                    <button type="button" id="tabRegister" class="nav-tab" data-auth-mode="register" aria-selected="false">
+                        Register
+                    </button>
+                </div>
+
+                <p id="queueStatus" class="auth-feedback" role="status" aria-live="polite"></p>
+
+                <form id="authForm" class="auth-form" novalidate>
+                    <div id="playerNameGroup" class="auth-field" hidden>
+                        <label for="authPlayerName" class="auth-label">Nombre en Ranking</label>
+                        <input id="authPlayerName" class="search-input auth-input" type="text" placeholder="Ej. CuervoTICs" autocomplete="nickname" />
+                    </div>
+
+                    <div class="auth-field">
+                        <label for="authEmail" class="auth-label">Correo Electronico</label>
+                        <input id="authEmail" class="search-input auth-input" type="email" placeholder="jugador@correo.com" autocomplete="email" required />
+                    </div>
+
+                    <div class="auth-field">
+                        <label for="authPassword" class="auth-label">Contrasena</label>
+                        <input id="authPassword" class="search-input auth-input" type="password" placeholder="Minimo 6 caracteres" autocomplete="current-password" required />
+                    </div>
+
+                    <p id="authFeedback" class="auth-feedback" role="status" aria-live="polite"></p>
+
+                    <div class="auth-actions">
+                        <button type="submit" id="authSubmitBtn" class="install-btn auth-submit">
+                            Entrar
+                        </button>
+                        <button type="button" id="logoutBtn" class="nav-tab auth-logout" hidden>
+                            Cerrar Sesion
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
 
         <footer class="bottom-strip">
             <span>CUERVOS DEFENDERS · RANKING</span>
