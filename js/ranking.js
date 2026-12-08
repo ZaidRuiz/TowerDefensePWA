@@ -138,18 +138,27 @@ function initViewNavigation() {
     function setActiveView(targetId) {
         if (!targetId) return;
 
+        const exists = Array.from(views).some((view) => view.id === targetId);
+        const resolvedId = exists ? targetId : 'rankingView';
+
         views.forEach((view) => {
-            view.hidden = view.id !== targetId;
+            view.hidden = view.id !== resolvedId;
         });
 
         document.querySelectorAll('.nav-tab[data-target]').forEach((tab) => {
-            const active = tab.dataset.target === targetId;
+            const active = tab.dataset.target === resolvedId;
             tab.classList.toggle('is-active', active);
             tab.setAttribute('aria-pressed', String(active));
         });
 
+        if (resolvedId === 'rankingView' && window.location.hash === '#cuenta') {
+            history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+
         window.scrollTo({ top: 0, behavior: 'instant' });
     }
+
+    window.setActiveView = setActiveView;
 
     document.addEventListener('click', (event) => {
         const trigger = event.target.closest('[data-target]');
@@ -158,7 +167,8 @@ function initViewNavigation() {
         setActiveView(trigger.dataset.target);
     });
 
-    setActiveView('rankingView');
+    const initialView = window.location.hash === '#cuenta' ? 'authView' : 'rankingView';
+    setActiveView(initialView);
 }
 
 function mapAuthError(code) {
@@ -203,6 +213,17 @@ function initAuthView() {
     function setFeedback(msg, isError = false) {
         feedbackEl.textContent = msg;
         feedbackEl.classList.toggle('is-error', isError);
+    }
+
+    function redirectToRanking() {
+        setFeedback('');
+        if (typeof window.setActiveView === 'function') {
+            window.setActiveView('rankingView');
+        } else {
+            document.querySelectorAll('[data-view]').forEach((view) => {
+                view.hidden = view.id !== 'rankingView';
+            });
+        }
     }
 
     async function refreshQueueBadge() {
@@ -335,7 +356,7 @@ function initAuthView() {
 
                 await sendRegisterToFirebase({ email, password, nombreJugador });
                 authForm.reset();
-                setFeedback('Cuenta creada y vinculada al ranking.');
+                redirectToRanking();
             } else {
                 if (!navigator.onLine) {
                     setFeedback('Sin conexión: inicia sesión cuando tengas internet.', true);
@@ -343,7 +364,7 @@ function initAuthView() {
                 }
                 await signInWithEmailAndPassword(auth, email, password);
                 authForm.reset();
-                setFeedback('Sesión iniciada correctamente.');
+                redirectToRanking();
             }
         } catch (error) {
             if (mode === 'register' && isNetworkOrOfflineError(error)) {

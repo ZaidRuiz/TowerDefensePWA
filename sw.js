@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cuervos-defenders-v15';
+const CACHE_NAME = 'cuervos-defenders-v16';
 const APP_SHELL = [
     './',
     './index.html',
