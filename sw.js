@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cuervos-defenders-v7';
+const CACHE_NAME = 'cuervos-defenders-v8';
 const ASSETS_TO_CACHE = [
     './',
     './index.html',
