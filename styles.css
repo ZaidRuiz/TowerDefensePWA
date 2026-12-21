@@ -82,6 +82,7 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 0.65rem;
+    flex: 0 1 auto;
 }
 
 .corner-emblem {
@@ -107,6 +108,7 @@ body {
     padding: 0.28rem 0.85rem;
     font-size: clamp(1.1rem, 3.2vw, 1.3rem);
     line-height: 1;
+    white-space: nowrap;
     clip-path: polygon( 0 6px, 3px 6px, 3px 3px, 6px 3px, 6px 0, calc(100% - 6px) 0, calc(100% - 6px) 3px, calc(100% - 3px) 3px, calc(100% - 3px) 6px, 100% 6px, 100% calc(100% - 6px), calc(100% - 3px) calc(100% - 6px), calc(100% - 3px) calc(100% - 3px), calc(100% - 6px) calc(100% - 3px), calc(100% - 6px) 100%, 6px 100%, 6px calc(100% - 3px), 3px calc(100% - 3px), 3px calc(100% - 6px), 0 calc(100% - 6px));
 }
 
@@ -129,14 +131,21 @@ body {
     background: #fca5a5;
 }
 
+.top-banner-bar>.shell-actions,
 .shell-actions {
     display: inline-flex;
     flex-wrap: wrap;
     align-items: center;
+    justify-content: flex-end;
+    flex: 0 0 auto;
+    width: auto;
     gap: 0.45rem;
 }
 
 .install-btn {
+    width: auto;
+    flex: 0 0 auto;
+    white-space: nowrap;
     background: var(--emerald-light);
     color: #ffffff;
     border: 2px solid #ffffff;
@@ -259,6 +268,8 @@ body {
 
 .shell-action-btn {
     width: auto;
+    flex: 0 0 auto;
+    white-space: nowrap;
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
