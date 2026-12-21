@@ -24,6 +24,7 @@ import {
 } from './offline-queue.js';
 
 const COLLECTION_NAME = 'usuarios';
+const PROFILES_COLLECTION = 'perfiles';
 const podiumEl = document.getElementById('podium');
 const rankingBodyEl = document.getElementById('rankingBody');
 const searchInputEl = document.getElementById('searchInput');
@@ -32,6 +33,8 @@ const installBtnEl = document.getElementById('installBtn');
 
 let playersCache = [];
 let deferredInstallPrompt = null;
+let unsubscribeRanking = null;
+let flushQueueFn = null;
 
 function formatNumber(num) {
     return Number(num || 0).toLocaleString('es-MX');
@@ -97,37 +100,68 @@ function applyFilter() {
 }
 
 function subscribeToRanking() {
+    if (typeof unsubscribeRanking === 'function') {
+        unsubscribeRanking();
+        unsubscribeRanking = null;
+    }
+
     const q = query(
         collection(db, COLLECTION_NAME),
         orderBy('puntajeMaximo', 'desc'),
         limit(50)
     );
 
-    onSnapshot(
-        q,
-        (snapshot) => {
-            playersCache = snapshot.docs.map((docSnap, index) => {
-                const data = docSnap.data();
-                return {
-                    id: docSnap.id,
-                    globalRank: index + 1,
-                    playerName: data.nombreJugador || 'Cuervo Anónimo',
-                    score: Number(data.puntajeMaximo) || 0
-                };
-            });
+    return new Promise((resolve) => {
+        let settled = false;
+        const finish = () => {
+            if (!settled) {
+                settled = true;
+                resolve();
+            }
+        };
 
-            statusBadgeEl.textContent = navigator.onLine ? 'En vivo · Firestore' : 'Modo Offline';
-            statusBadgeEl.classList.toggle('status-error', !navigator.onLine);
-            renderPodium(playersCache.slice(0, 3));
-            applyFilter();
-        },
-        (error) => {
-            console.error('Error al leer Firestore:', error);
-            statusBadgeEl.textContent = 'Sin conexión a Firestore';
-            statusBadgeEl.classList.add('status-error');
-        }
-    );
+        unsubscribeRanking = onSnapshot(
+            q,
+            (snapshot) => {
+                playersCache = snapshot.docs.map((docSnap, index) => {
+                    const data = docSnap.data();
+                    return {
+                        id: docSnap.id,
+                        globalRank: index + 1,
+                        playerName: data.nombreJugador || 'Cuervo Anónimo',
+                        score: Number(data.puntajeMaximo) || 0
+                    };
+                });
+
+                statusBadgeEl.textContent = navigator.onLine ? 'En vivo · Firestore' : 'Modo Offline';
+                statusBadgeEl.classList.toggle('status-error', !navigator.onLine);
+                renderPodium(playersCache.slice(0, 3));
+                applyFilter();
+                finish();
+            },
+            (error) => {
+                console.error('Error al leer Firestore:', error);
+                statusBadgeEl.textContent = 'Sin conexión a Firestore';
+                statusBadgeEl.classList.add('status-error');
+                finish();
+            }
+        );
+    });
 }
+
+window.cargarRanking = async function cargarRanking() {
+    if (typeof flushQueueFn === 'function' && navigator.onLine) {
+        await flushQueueFn();
+    }
+    if (!navigator.onLine) {
+        statusBadgeEl.textContent = 'Modo Offline';
+        statusBadgeEl.classList.add('status-error');
+        renderPodium(playersCache.slice(0, 3));
+        applyFilter();
+        return;
+    }
+    await subscribeToRanking();
+};
 
 function initViewNavigation() {
     const views = document.querySelectorAll('[data-view]');
@@ -260,6 +294,19 @@ function initAuthView() {
         );
     }
 
+    async function sendProfileToFirebase(profileData) {
+        await setDoc(
+            doc(db, PROFILES_COLLECTION, 'usuario_activo'), {
+                id: 'usuario_activo',
+                nombre: profileData.nombre || '',
+                alias: profileData.alias || '',
+                rol: profileData.rol || '',
+                updatedAt: profileData.updatedAt || new Date().toISOString(),
+                actualizadoEn: serverTimestamp()
+            }, { merge: true }
+        );
+    }
+
     async function flushOfflineQueue() {
         if (isSyncingQueue || !navigator.onLine) return;
         isSyncingQueue = true;
@@ -274,6 +321,8 @@ function initAuthView() {
                 try {
                     if (item.type === 'register') {
                         await sendRegisterToFirebase(item.data);
+                    } else if (item.type === 'profile') {
+                        await sendProfileToFirebase(item.data);
                     }
                     await removeQueueItem(item.id);
                     syncedCount += 1;
@@ -300,6 +349,8 @@ function initAuthView() {
             isSyncingQueue = false;
         }
     }
+
+    flushQueueFn = flushOfflineQueue;
 
     function setMode(nextMode) {
         mode = nextMode;
@@ -405,6 +456,10 @@ function initAuthView() {
     window.addEventListener('offline', () => {
         statusBadgeEl.textContent = 'Modo Offline';
         statusBadgeEl.classList.add('status-error');
+    });
+
+    window.addEventListener('perfil:encolado', () => {
+        refreshQueueBadge();
     });
 
     setMode('login');

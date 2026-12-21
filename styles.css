@@ -129,6 +129,13 @@ body {
     background: #fca5a5;
 }
 
+.shell-actions {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+}
+
 .install-btn {
     background: var(--emerald-light);
     color: #ffffff;
@@ -234,6 +241,7 @@ body {
     line-height: 1;
     cursor: pointer;
     text-align: center;
+    text-decoration: none;
     transition: transform 0.08s steps(2), background-color 0.12s steps(2), color 0.12s steps(2);
     clip-path: polygon( 0 6px, 3px 6px, 3px 3px, 6px 3px, 6px 0, calc(100% - 6px) 0, calc(100% - 6px) 3px, calc(100% - 3px) 3px, calc(100% - 3px) 6px, 100% 6px, 100% calc(100% - 6px), calc(100% - 3px) calc(100% - 6px), calc(100% - 3px) calc(100% - 3px), calc(100% - 6px) calc(100% - 3px), calc(100% - 6px) 100%, 6px 100%, 6px calc(100% - 3px), 3px calc(100% - 3px), 3px calc(100% - 6px), 0 calc(100% - 6px));
 }
@@ -247,6 +255,34 @@ body {
     background: var(--emerald);
     color: #ffffff;
     border-color: #ffffff;
+}
+
+.shell-action-btn {
+    width: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.32rem 0.7rem;
+    font-size: clamp(1.05rem, 3vw, 1.25rem);
+}
+
+.shell-reload-icon {
+    display: inline-block;
+    line-height: 1;
+    transform-origin: center;
+}
+
+@keyframes shell-spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.is-spinning {
+    animation: shell-spin 0.65s linear infinite;
 }
 
 .container {
@@ -520,6 +556,10 @@ body {
     background: var(--emerald-soft);
 }
 
+#rankingBody tr.is-filtered-out {
+    display: none;
+}
+
 .align-right {
     text-align: right !important;
 }
@@ -750,6 +790,28 @@ body {
 .auth-logout {
     width: auto;
     padding: 0.5rem 1rem;
+}
+
+
+/* Modal de Perfil compatible con clip-path pixel */
+
+.profile-modal {
+    max-width: 520px;
+    width: calc(100% - 2rem);
+    margin: auto;
+    padding: 1.05rem 1.2rem;
+    border: 3px solid var(--border-pixel);
+    border-top: 6px solid var(--wine);
+    background: var(--surface);
+    color: var(--ink);
+}
+
+.profile-modal::backdrop {
+    background: rgba(29, 20, 23, 0.72);
+}
+
+.profile-modal:not([open]) {
+    display: none;
 }
 
 .bottom-strip {

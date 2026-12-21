@@ -1,10 +1,11 @@
-const CACHE_NAME = 'cuervos-defenders-v18';
+const CACHE_NAME = 'cuervos-defenders-v19';
 const FIREBASE_PROJECT_ID = 'tower-58d5c';
 const FIRESTORE_COLLECTION = 'posts'; // Ajusta si tu colección en Firestore tiene otro nombre
 const DB_NAME = 'CuervosDefendersDB';
-const DB_VERSION = 1;
+const DB_VERSION = 3;
 const STORE_NAME = 'sync-posts';
 const LEGACY_STORE_NAME = 'pendingAuthQueue';
+const PROFILE_STORE_NAME = 'perfil';
 
 const APP_SHELL = [
     './',
@@ -12,6 +13,8 @@ const APP_SHELL = [
     './styles.css',
     './manifest.json',
     './fonts/monogram.ttf',
+    './js/db.js',
+    './js/app-shell.js',
     './js/firebase-config.js',
     './js/offline-queue.js',
     './js/ranking.js',
@@ -98,6 +101,9 @@ function abrirIndexedDB() {
                 });
                 legacyStore.createIndex('status', 'status', { unique: false });
                 legacyStore.createIndex('createdAt', 'createdAt', { unique: false });
+            }
+            if (!db.objectStoreNames.contains(PROFILE_STORE_NAME)) {
+                db.createObjectStore(PROFILE_STORE_NAME, { keyPath: 'id' });
             }
         };
 

@@ -1,6 +1,7 @@
 const DB_NAME = 'CuervosDefendersDB';
-const DB_VERSION = 1;
+const DB_VERSION = 3;
 const STORE_NAME = 'pendingAuthQueue';
+const STORE_PERFIL = 'perfil';
 
 function openQueueDB() {
     return new Promise((resolve, reject) => {
@@ -20,6 +21,9 @@ function openQueueDB() {
                 });
                 store.createIndex('status', 'status', { unique: false });
                 store.createIndex('createdAt', 'createdAt', { unique: false });
+            }
+            if (!db.objectStoreNames.contains(STORE_PERFIL)) {
+                db.createObjectStore(STORE_PERFIL, { keyPath: 'id' });
             }
         };
 

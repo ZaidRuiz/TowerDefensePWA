@@ -19,7 +19,16 @@
                     <img src="./assets/cuervos-team.png" alt="Cuervos Team" class="corner-emblem" />
                     <span id="statusBadge" class="status-badge">Conectando...</span>
                 </div>
-                <button id="installBtn" class="install-btn" type="button" hidden>Instalar App</button>
+                <div class="shell-actions">
+                    <button id="reloadBtn" class="nav-tab shell-action-btn" type="button" title="Recargar datos" aria-label="Recargar datos">
+                        <span id="reloadIcon" class="shell-reload-icon" aria-hidden="true">↻</span>
+                        <span>Recargar</span>
+                    </button>
+                    <button id="profileBtn" class="nav-tab shell-action-btn" type="button" title="Perfil" aria-label="Abrir perfil">
+                        ▸ Perfil
+                    </button>
+                    <button id="installBtn" class="install-btn" type="button" hidden>Instalar App</button>
+                </div>
             </div>
 
             <div class="title-panel-wrap">
@@ -128,6 +137,37 @@
         </footer>
     </div>
 
+    <dialog id="profileModal" class="profile-modal" aria-labelledby="profileModalTitle">
+        <div class="panel-header">
+            <h2 id="profileModalTitle" class="section-title">Perfil de Jugador</h2>
+            <button type="button" id="closeProfileBtn" class="nav-tab shell-action-btn" aria-label="Cerrar modal">✕</button>
+        </div>
+
+        <form id="profileForm" class="auth-form">
+            <div class="auth-field">
+                <label for="profileNombre" class="auth-label">Nombre</label>
+                <input id="profileNombre" name="nombre" class="search-input auth-input" type="text" placeholder="Ej. Zaid" required />
+            </div>
+
+            <div class="auth-field">
+                <label for="profileAlias" class="auth-label">Alias en Juego</label>
+                <input id="profileAlias" name="alias" class="search-input auth-input" type="text" placeholder="Ej. CuervoTICs" />
+            </div>
+
+            <div class="auth-field">
+                <label for="profileRol" class="auth-label">Rol / Carrera</label>
+                <input id="profileRol" name="rol" class="search-input auth-input" type="text" placeholder="Ej. TICs / Defensor" />
+            </div>
+
+            <p id="profileStatus" class="auth-feedback" role="status" aria-live="polite"></p>
+
+            <div class="auth-actions">
+                <button type="submit" class="install-btn auth-submit">Guardar Perfil</button>
+                <button type="button" id="cancelProfileBtn" class="nav-tab auth-logout">Cancelar</button>
+            </div>
+        </form>
+    </dialog>
+
     <script>
         if (window.location.hash === '#cuenta') {
             window.addEventListener('DOMContentLoaded', () => {
@@ -136,6 +176,7 @@
         }
     </script>
     <script type="module" src="./js/ranking.js"></script>
+    <script type="module" src="./js/app-shell.js"></script>
 </body>
 
 </html>
