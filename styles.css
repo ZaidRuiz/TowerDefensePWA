@@ -82,7 +82,8 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 0.65rem;
-    flex: 0 1 auto;
+    min-width: 0;
+    flex: 1 1 180px;
 }
 
 .corner-emblem {
@@ -102,6 +103,9 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
     background: var(--wine-dark);
     color: #ffffff;
     border: 2px solid #ffffff;
