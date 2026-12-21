@@ -825,86 +825,49 @@ body {
     background: rgba(29, 20, 23, 0.72);
 }
 
+
+/* Modal de Perfil compatible con clip-path pixel */
+
+.profile-modal {
+    position: fixed;
+    inset: 0;
+    width: min(520px, calc(100vw - 2rem));
+    max-width: 520px;
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+    margin: auto;
+    padding: 1.05rem 1.2rem;
+    border: 3px solid var(--border-pixel);
+    border-top: 6px solid var(--wine);
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 8px 0 var(--border-pixel);
+}
+
+.profile-modal::backdrop {
+    background: rgba(29, 20, 23, 0.72);
+}
+
 .profile-modal:not([open]) {
     display: none;
 }
 
-.bottom-strip {
-    width: 100%;
-    background: var(--wine);
-    color: #ffffff;
-    border-top: 4px solid var(--emerald);
-    box-shadow: inset 0 3px 0 var(--wine-dark);
-    padding: 0.65rem 1rem;
-    text-align: center;
-    font-size: clamp(1.1rem, 3.2vw, 1.35rem);
-    letter-spacing: 0.05em;
+.profile-modal .panel-header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
 }
 
-@media (min-width: 640px) {
-    .top-banner {
-        padding: 0.95rem 1.5rem 1.25rem;
-    }
-    .pwa-nav {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-    .container {
-        padding: 1.25rem 1.5rem 2rem;
-        gap: 1.5rem;
-    }
-    .pixel-panel {
-        padding: 1.15rem 1.35rem;
-    }
-    .board-header {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-    }
-    .search-input:not(.auth-input) {
-        width: auto;
-        min-width: 280px;
-    }
-    .podium-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 1.15rem;
-    }
-    .ranking-table th,
-    .ranking-table td {
-        padding-left: 0.9rem;
-        padding-right: 0.9rem;
-    }
-    .info-hero-body {
-        flex-direction: row;
-        text-align: left;
-        gap: 1.25rem;
-    }
-    .info-cards-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 1.15rem;
-    }
+.profile-modal .section-title {
+    white-space: nowrap;
+    font-size: clamp(1.35rem, 3.8vw, 1.85rem);
 }
 
-@media (min-width: 768px) {
-    .roster-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 1.1rem;
-    }
-}
-
-@media (min-width: 1024px) {
-    .top-banner {
-        padding: 1rem 2.25rem 1.35rem;
-    }
-    .container {
-        padding: 1.5rem 2.25rem 2.25rem;
-    }
-    .pixel-panel {
-        padding: 1.35rem 1.65rem;
-    }
-    .podium-grid {
-        gap: 1.4rem;
-    }
-    .podium-card {
-        padding: 1.25rem;
-    }
+#closeProfileBtn.shell-action-btn {
+    flex: 0 0 auto;
+    width: auto;
+    padding: 0.25rem 0.6rem;
+    line-height: 1;
 }
